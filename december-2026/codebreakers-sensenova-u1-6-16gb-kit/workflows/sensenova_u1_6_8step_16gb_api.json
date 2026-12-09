@@ -1,0 +1,100 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "sensenova_u1.6_8b_mot_int8_convrot.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "A small corner bakery at morning: a hand-painted wooden sign above the door reads \"FRESH BREAD DAILY\" in large cream serif letters, and a chalkboard on the pavement reads \"Sourdough 4.50\" and \"Open 7am\" in white chalk. Warm window light, loaves in the window, photorealistic, eye level, 35mm lens."
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": ""
+  }
+ },
+ "6": {
+  "class_type": "EmptyHiDreamO1LatentImage",
+  "inputs": {
+   "width": 1344,
+   "height": 768,
+   "batch_size": 1
+  }
+ },
+ "7": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "positive": [
+    "4",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "6",
+    0
+   ],
+   "seed": 101,
+   "steps": 8,
+   "cfg": 1.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1.0
+  }
+ },
+ "8": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "7",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "9": {
+  "class_type": "SaveImageAdvanced",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "Codebreakers/sensenova_u1_6_8step_16gb",
+   "format": "png",
+   "format.bit_depth": "8-bit",
+   "format.input_color_space": "sRGB"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora_name": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors",
+   "strength_model": 1.0
+  }
+ }
+}

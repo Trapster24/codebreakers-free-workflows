@@ -1,0 +1,96 @@
+{
+ "1": {
+  "class_type": "LoadVideo",
+  "inputs": {
+   "file": "your_clip.mp4"
+  }
+ },
+ "7": {
+  "class_type": "GetVideoComponents",
+  "inputs": {
+   "video": [
+    "1",
+    0
+   ]
+  }
+ },
+ "2": {
+  "class_type": "BEN3ModelLoader",
+  "inputs": {
+   "model_name": "ben3.pth",
+   "precision": "auto",
+   "image_size": 1024
+  }
+ },
+ "3": {
+  "class_type": "BEN3RemoveBackground",
+  "inputs": {
+   "ben3_model": [
+    "2",
+    0
+   ],
+   "images": [
+    "7",
+    0
+   ],
+   "batch_size": 4,
+   "background": "green",
+   "custom_color_hex": "#00FF00",
+   "invert_mask": false,
+   "keep_model_loaded": true
+  }
+ },
+ "4": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ],
+   "fps": 24
+  }
+ },
+ "5": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ],
+   "filename_prefix": "Codebreakers/ben3_video_frame_by_frame_green",
+   "format": "mp4",
+   "format.codec": "auto"
+  }
+ },
+ "8": {
+  "class_type": "MaskToImage",
+  "inputs": {
+   "mask": [
+    "3",
+    1
+   ]
+  }
+ },
+ "9": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "fps": 24
+  }
+ },
+ "10": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "9",
+    0
+   ],
+   "filename_prefix": "Codebreakers/ben3_video_frame_by_frame_mask",
+   "format": "mp4",
+   "format.codec": "auto"
+  }
+ }
+}
